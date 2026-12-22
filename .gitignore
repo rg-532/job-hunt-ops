@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local-only files (never pushed)
+CLAUDE.local.md
+_private/
+compose.override.yaml
