@@ -1,20 +1,45 @@
 # job-hunt-ops
 Provides tools to analyze job listings, manage contacts for referrals and more!
 
+## How it works
+
+Job hunting means reading the same job several times: it gets reposted, copied by recruitment
+agencies, or lightly rephrased. job-hunt-ops turns that stream into a clean, reviewable pipeline:
+
+1. **Collect** job postings as you find them.
+2. **Deduplicate** postings into *positions*, the actual jobs behind them. Reposts and agency
+   copies attach to an existing position, so each job is reviewed only once.
+3. **Classify** each position: its subfield (embedded, backend, DevOps, …) and its requirements,
+   the skills and traits it asks for.
+4. **Decide**: apply, keep it for reference only (its requirements still count toward skill
+   trends), or skip it.
+5. **Apply and track**: a direct application or a referral, with the contact involved and the
+   application's status.
+
+**Human in the loop.** Every step works manually first, through a review inbox. Automation is
+layered on top as *suggestions*, such as "this looks like position #12" or "mentions Kubernetes".
+You accept or reject them, so automation never overwrites a decision you made, and how often
+suggestions are accepted shows how good they are.
+
 ## Goals
 
 The project is built iteratively, one feature at a time.
 
-- **Job posting ingestion** – store job postings and referral contacts through a simple API.
-- **Deduplication** – merge raw postings into unique job listings, catching reposts, agency
-  re-posts of the same role, and lightly rephrased descriptions.
-- **Skill insights** – maintain a dictionary of skills and their aliases, detect them in job
-  descriptions, and see which skills are in demand right now.
-- **Search** – find jobs by company, position type and more.
+- **Job posting ingestion** – store job postings through a simple API. *(done)*
+- **Deduplication** – group postings into positions, with similar postings flagged for review
+  (same company, similar title or description) and a manual attach / new-position decision.
+- **Review inbox** – a web UI for triaging new postings and classifying positions.
+- **Classification** – subfield tagging and a requirements list per position, backed by a
+  dictionary of skills and their aliases.
+- **Skill insights** – see which skills are in demand and how that changes over time.
+- **Search** – find positions by company, subfield, skill and more.
+- **Application tracking** – application status, direct or referral route, and the contacts
+  involved.
+- **Automation** – pre-fill duplicates, subfields and requirements as suggestions, processed by a
+  background job queue.
+- **Match scoring** *(optional)* – score how well your profile fits a position.
 - **Resume builder** *(optional)* – assemble a tailored resume from pieces you provide, based on
-  the skills a job asks for.
-- **Match scoring** *(optional)* – score how well your profile fits a job.
-- **Application tracking** *(optional)* – track application status and the contacts involved.
+  the skills a position asks for.
 
 Alongside the features, the project is a playground for backend infrastructure, CI/CD and
 DevOps practices.
@@ -23,6 +48,8 @@ DevOps practices.
 
 Python 3.14 · FastAPI · SQLAlchemy 2 · PostgreSQL 18 · Alembic · Docker Compose · uv · pytest +
 Testcontainers
+
+Planned for the web UI: server-rendered Jinja templates with HTMX.
 
 ## Running it
 
